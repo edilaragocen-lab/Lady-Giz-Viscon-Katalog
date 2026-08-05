@@ -20,6 +20,11 @@ try:
 except ImportError as exc:  # pragma: no cover
     raise SystemExit("Eksik paket: pip install openpyxl") from exc
 
+try:
+    from PIL import Image, ImageOps
+except ImportError as exc:  # pragma: no cover
+    raise SystemExit("Eksik paket: pip install Pillow") from exc
+
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_START = "/* KATALOG_VERISI_BASLANGIC */"
@@ -66,12 +71,12 @@ const sizeGroup=s=>String(s??'').split(/\s*,\s*/).filter(Boolean).join('-');
 const priceTable=p=>p.priceTiers.map(t=>`<div><dt>${esc(sizeGroup(t.sizes))}</dt><dd>${esc(t.price)}</dd></div>`).join('');
 const featureTable=p=>(p.features||[]).map(t=>`<div><dt>${esc(t.label)}</dt><dd>${esc(t.value)}</dd></div>`).join('');
 const badgeText=p=>p.badge||`${p.priceTiers.length>1?`${p.priceTiers.length} fiyat grubu`:p.priceTiers[0].price}`;
-const logoLock=()=>`<div class="logoLock"><img src="logo.png" alt="Lady Giz"></div>`;
-const watermark=()=>`<div class="pageMark" aria-hidden="true"><img src="logo.png" alt=""></div>`;
-function extraPrintPages(p){const rest=p.images.slice(6),chunks=[];for(let i=0;i<rest.length;i+=4)chunks.push(rest.slice(i,i+4));return chunks.map((chunk,page)=>`<section class="page printOnly">${watermark()}<div class="productTop">${logoLock()}<span class="counter">${esc(p.code)} · Detaylar ${page+1} / ${chunks.length}</span></div><div class="printPhotoGrid">${chunk.map((name,j)=>`<figure class="printPhoto"><img src="${src(p,name)}" alt="${esc(p.code)} baskı görünümü ${page*4+j+7}"></figure>`).join('')}</div><span class="folio">LADY GIZ · ${esc(p.code)}</span></section>`).join('')}
+const logoLock=()=>`<div class="logoLock"><img src="logo.png" alt="Lady Giz" loading="lazy" decoding="async"></div>`;
+const watermark=()=>`<div class="pageMark" aria-hidden="true"><img src="logo.png" alt="" loading="lazy" decoding="async"></div>`;
+function extraPrintPages(p){const rest=p.images.slice(6),chunks=[];for(let i=0;i<rest.length;i+=4)chunks.push(rest.slice(i,i+4));return chunks.map((chunk,page)=>`<section class="page printOnly">${watermark()}<div class="productTop">${logoLock()}<span class="counter">${esc(p.code)} · Detaylar ${page+1} / ${chunks.length}</span></div><div class="printPhotoGrid">${chunk.map((name,j)=>`<figure class="printPhoto"><img src="${src(p,name)}" alt="${esc(p.code)} baskı görünümü ${page*4+j+7}" loading="lazy" decoding="async"></figure>`).join('')}</div><span class="folio">LADY GIZ · ${esc(p.code)}</span></section>`).join('')}
 function render(data=products){
  const total=data.reduce((n,p)=>n+p.images.length,0);document.querySelector('#status').textContent=`${data.length} model · ${total} fotoğraf`;
- const pages=data.map((p,i)=>`<section class="page product" id="${esc(p.code)}">${watermark()}<div class="productTop">${logoLock()}<span class="counter">${esc(p.collectionTitle)} · ${String(i+1).padStart(2,'0')} / ${String(data.length).padStart(2,'0')}</span></div><div class="productGrid"><div class="hero"><img id="hero-${esc(p.code)}" src="${src(p,p.cover)}" alt="${esc(p.code)} ana görsel"><span class="badge">${esc(badgeText(p))}</span></div><aside class="info"><p class="eyebrow">${esc(p.collectionTitle)}</p><h2>${esc(p.name)}</h2><p class="code">${esc(p.code)}</p><p class="desc">${esc(p.description)}</p><dl class="specs"><div><dt>Renk</dt><dd>${esc(p.color)}</dd></div><div><dt>Kumaş</dt><dd>${esc(p.fabric)}</dd></div>${featureTable(p)}</dl><p class="sizesLabel">Beden grubu / fiyat</p><dl class="specs priceTable">${priceTable(p)}</dl><div class="pack"><strong>${esc(p.assortment)}</strong><span>Model bazında toptan fiyat grupları</span></div></aside></div><div class="gallery">${p.images.map((n,j)=>`<button class="thumb" onclick="pick(this,'${esc(p.code)}')" aria-label="Görünüm ${j+1}"><img src="${src(p,n)}" alt="${esc(p.code)} görünüm ${j+1}" loading="lazy"></button>`).join('')}</div><span class="folio">LADY GIZ · ${i+1}</span></section>${extraPrintPages(p)}`).join('');
+ const pages=data.map((p,i)=>`<section class="page product" id="${esc(p.code)}">${watermark()}<div class="productTop">${logoLock()}<span class="counter">${esc(p.collectionTitle)} · ${String(i+1).padStart(2,'0')} / ${String(data.length).padStart(2,'0')}</span></div><div class="productGrid"><div class="hero"><img id="hero-${esc(p.code)}" src="${src(p,p.cover)}" alt="${esc(p.code)} ana görsel" loading="${i<2?'eager':'lazy'}" decoding="async"${i<2?' fetchpriority="high"':''}><span class="badge">${esc(badgeText(p))}</span></div><aside class="info"><p class="eyebrow">${esc(p.collectionTitle)}</p><h2>${esc(p.name)}</h2><p class="code">${esc(p.code)}</p><p class="desc">${esc(p.description)}</p><dl class="specs"><div><dt>Renk</dt><dd>${esc(p.color)}</dd></div><div><dt>Kumaş</dt><dd>${esc(p.fabric)}</dd></div>${featureTable(p)}</dl><p class="sizesLabel">Beden grubu / fiyat</p><dl class="specs priceTable">${priceTable(p)}</dl><div class="pack"><strong>${esc(p.assortment)}</strong><span>Model bazında toptan fiyat grupları</span></div></aside></div><div class="gallery">${p.images.map((n,j)=>`<button class="thumb" onclick="pick(this,'${esc(p.code)}')" aria-label="Görünüm ${j+1}"><img src="${src(p,n)}" alt="${esc(p.code)} görünüm ${j+1}" loading="lazy" decoding="async"></button>`).join('')}</div><span class="folio">LADY GIZ · ${i+1}</span></section>${extraPrintPages(p)}`).join('');
  document.querySelector('#catalog').innerHTML=pages;
 }
 function pick(btn,code){const hero=document.querySelector(`#hero-${code}`),im=btn.querySelector('img');hero.style.opacity='.25';setTimeout(()=>{hero.src=im.src;hero.alt=im.alt;hero.style.opacity='1'},100)}
@@ -169,6 +174,48 @@ def find_cover(images: list[Path]) -> Path:
         if match:
             return match
     return images[0]
+
+
+def optimize_product_images(
+    source_root: Path, optimized_root: Path, max_width: int = 1000, quality: int = 80,
+) -> tuple[int, int, list[str]]:
+    """Ürün görsellerini özgün dosyalara dokunmadan, önbelleklenmiş WebP kopyalarına dönüştürür."""
+    optimized_root.mkdir(parents=True, exist_ok=True)
+    converted = 0
+    cached = 0
+    warnings: list[str] = []
+
+    for source_folder in sorted((p for p in source_root.iterdir() if p.is_dir()), key=natural_key):
+        target_folder = optimized_root / source_folder.name
+        target_folder.mkdir(parents=True, exist_ok=True)
+        sources = sorted(
+            (p for p in source_folder.iterdir() if p.is_file() and p.suffix.casefold() in IMAGE_EXTENSIONS),
+            key=natural_key,
+        )
+        for source in sources:
+            # Özgün uzantıyı adda tutmak, aynı kök adlı PNG/JPEG dosyalarının çakışmasını önler.
+            target = target_folder / f"{source.name}.webp"
+            if target.is_file() and target.stat().st_mtime_ns >= source.stat().st_mtime_ns:
+                cached += 1
+                continue
+
+            temporary = target.with_suffix(".webp.tmp")
+            try:
+                with Image.open(source) as opened:
+                    image = ImageOps.exif_transpose(opened)
+                    if image.width > max_width:
+                        height = max(1, round(image.height * max_width / image.width))
+                        image = image.resize((max_width, height), Image.Resampling.LANCZOS)
+                    if image.mode not in {"RGB", "RGBA"}:
+                        image = image.convert("RGBA" if "transparency" in image.info else "RGB")
+                    image.save(temporary, format="WEBP", quality=quality, method=6)
+                temporary.replace(target)
+                converted += 1
+            except (OSError, ValueError) as exc:
+                temporary.unlink(missing_ok=True)
+                warnings.append(f"{source.relative_to(source_root)}: optimize edilemedi ({exc})")
+
+    return converted, cached, warnings
 
 
 def group_products_by_model(excel_path: Path) -> list[dict[str, Any]]:
@@ -363,6 +410,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--excel", type=Path, default=BASE_DIR / "urun_listesi.xlsx")
     parser.add_argument("--urunler", type=Path, default=BASE_DIR / "ürünler")
+    parser.add_argument(
+        "--optimize-dir", type=Path,
+        help="WebP önbellek klasörü (varsayılan: ürünler klasörünün yanında ürünler_optimize)",
+    )
     parser.add_argument("--template", type=Path, default=BASE_DIR / "index.html")
     parser.add_argument("--output", type=Path, help="Tek koleksiyon üretiminde özel çıktı yolu")
     parser.add_argument(
@@ -384,6 +435,9 @@ def main() -> int:
         return 0
 
     excel_path, product_dir = args.excel.resolve(), args.urunler.resolve()
+    optimized_dir = (
+        args.optimize_dir or product_dir.parent / f"{product_dir.name}_optimize"
+    ).resolve()
     default_outputs = {"viskon": "viskon_katalog.html", "saten": "saten_katalog.html"}
     template_path = args.template.resolve()
     if args.koleksiyon == "ikisi" and args.output:
@@ -392,8 +446,15 @@ def main() -> int:
         raise FileNotFoundError(f"Excel bulunamadı: {excel_path}")
     if not product_dir.is_dir():
         raise NotADirectoryError(f"Ürün klasörü bulunamadı: {product_dir}")
+    if optimized_dir == product_dir:
+        raise ValueError("Optimize klasörü özgün ürün klasörüyle aynı olamaz.")
     if not template_path.is_file():
         raise FileNotFoundError(f"HTML şablonu bulunamadı: {template_path}")
+
+    converted, cached, optimization_warnings = optimize_product_images(product_dir, optimized_dir)
+    print(f"Gorseller optimize edildi: {converted} yeni, {cached} onbellekten ({optimized_dir})")
+    for warning in optimization_warnings:
+        print(f"UYARI [gorsel]: {warning}", file=sys.stderr)
 
     all_rows = read_excel(excel_path)
     known_model_codes = {normalized(row["code"]) for row in all_rows}
@@ -404,7 +465,7 @@ def main() -> int:
         if output_path == excel_path:
             raise ValueError("HTML çıktı yolu Excel dosyasıyla aynı olamaz.")
         rows = filter_products(all_rows, collection)
-        products, warnings = scan_products(rows, product_dir, output_path.parent, known_model_codes)
+        products, warnings = scan_products(rows, optimized_dir, output_path.parent, known_model_codes)
         html = inject_data(template, products, collection)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         temporary = output_path.with_suffix(output_path.suffix + ".tmp")
