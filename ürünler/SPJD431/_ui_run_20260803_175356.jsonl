@@ -1,0 +1,22 @@
+{"seq": 1, "ts": 1785768836.978, "type": "run_started", "sku": "SPJD431", "sku_id": "SPJD431", "profile": "standard", "poses": ["pose4", "pose5", "pose6", "pose7", "pose8", "pose9"], "dry_run": false, "photo_count": 4, "photo_files": ["front.jpg", "back-detail.jpg", "front-detail.jpg", "back.jpg"], "roles": ["primary front", "detail close-up", "detail close-up", "back"], "settings": {"model": "gemini-3-pro-image-preview", "temperature": 0.2, "image_size": "2K", "aspect_ratio": "3:4"}}
+{"seq": 2, "ts": 1785768837.681, "type": "pose_started", "i": 1, "n": 6, "stem": "pose4", "file": "pose4.png"}
+{"seq": 3, "ts": 1785768837.731, "type": "pose_analyzed", "stem": "pose4", "pose_name": "Relaxed hip-out stance", "camera": "Frontal, with subject turned 15° away"}
+{"seq": 4, "ts": 1785768837.733, "type": "prompt_built", "stem": "pose4", "chars": 16896, "full_text": null}
+{"seq": 5, "ts": 1785768837.734, "type": "gen_attempt", "stem": "pose4", "model": "gemini-3-pro-image-preview"}
+{"seq": 6, "ts": 1785768839.093, "type": "pose_failed", "stem": "pose4", "error": "tüm retry seviyeleri tükendi"}
+{"seq": 7, "ts": 1785768839.095, "type": "pose_started", "i": 2, "n": 6, "stem": "pose5", "file": "pose5.png"}
+{"seq": 8, "ts": 1785768839.14, "type": "pose_analyzed", "stem": "pose5", "pose_name": "Leaning over counter", "camera": "3/4 rear view"}
+{"seq": 9, "ts": 1785768839.142, "type": "prompt_built", "stem": "pose5", "chars": 16825, "full_text": null}
+{"seq": 10, "ts": 1785768839.143, "type": "gen_attempt", "stem": "pose5", "model": "gemini-3-pro-image-preview"}
+{"seq": 11, "ts": 1785768840.21, "type": "pose_failed", "stem": "pose5", "error": "tüm retry seviyeleri tükendi"}
+{"seq": 12, "ts": 1785768840.212, "type": "pose_started", "i": 3, "n": 6, "stem": "pose6", "file": "pose6.png"}
+{"seq": 13, "ts": 1785768858.572, "type": "pose_analyzed", "stem": "pose6", "pose_name": "Standing back view", "camera": "Directly from behind"}
+{"seq": 14, "ts": 1785768858.575, "type": "prompt_built", "stem": "pose6", "chars": 16391, "full_text": null}
+{"seq": 15, "ts": 1785768858.577, "type": "gen_attempt", "stem": "pose6", "model": "gemini-3-pro-image-preview"}
+{"seq": 16, "ts": 1785768859.793, "type": "pose_failed", "stem": "pose6", "error": "tüm retry seviyeleri tükendi"}
+{"seq": 17, "ts": 1785768859.794, "type": "pose_started", "i": 4, "n": 6, "stem": "pose7", "file": "pose7.png"}
+{"seq": 18, "ts": 1785768859.835, "type": "pose_analyzed", "stem": "pose7", "pose_name": "Relaxed hip-out pose", "camera": "Frontal, slightly 3/4 at 10°"}
+{"seq": 19, "ts": 1785768859.837, "type": "prompt_built", "stem": "pose7", "chars": 16565, "full_text": null}
+{"seq": 20, "ts": 1785768859.839, "type": "gen_attempt", "stem": "pose7", "model": "gemini-3-pro-image-preview"}
+{"seq": 21, "ts": 1785768860.818, "type": "pose_failed", "stem": "pose7", "error": "tüm retry seviyeleri tükendi"}
+{"seq": 22, "ts": 1785768860.819, "type": "run_finished", "sku": "SPJD431", "ok": 0, "review": 0, "fail": 4, "total": 6, "cancelled": true, "duration_sec": 23.1387140750885, "out_dir": "C:\\Users\\99559\\Desktop\\lady-giz-final-image-engine\\output\\SPJD431", "results": [{"pose": "pose4", "seo_name": "", "drive_link": "", "status": "FAIL"}, {"pose": "pose5", "seo_name": "", "drive_link": "", "status": "FAIL"}, {"pose": "pose6", "seo_name": "", "drive_link": "", "status": "FAIL"}, {"pose": "pose7", "seo_name": "", "drive_link": "", "status": "FAIL"}]}
